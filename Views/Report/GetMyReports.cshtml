@@ -1,0 +1,178 @@
+@using MITCRMS.Models.DTOs
+@using MITCRMS.Models.Enum
+@model List<MITCRMS.Models.DTOs.Report.ReportDto>
+
+@{
+    Layout = "~/Views/Shared/_StaffLayout.cshtml";
+    ViewData["Title"] = "My Reports";
+
+    var reports = Model ?? new List<MITCRMS.Models.DTOs.Report.ReportDto>();
+    var currentStatus = ViewBag.StatusFilter as string ?? string.Empty;
+    var currentSearch = ViewBag.SearchTerm as string ?? string.Empty;
+    var totalReports = reports.Count;
+    var pendingReports = reports.Count(r => r.Status == ReportStatus.Pending);
+    var approvedReports = reports.Count(r => r.Status == ReportStatus.Approved);
+    var rejectedReports = reports.Count(r => r.Status == ReportStatus.Rejected);
+}
+
+<section class="myreports-page">
+    <div class="myreports-header">
+        <div>
+            <h1 class="myreports-title">My Reports</h1>
+            <p class="myreports-subtitle">Manage and track your submitted academic and administrative reports.</p>
+        </div>
+        <div class="myreports-header-actions">
+            <a asp-action="CreateReport" class="myreports-primary-button">
+                <span class="material-symbols-outlined">add</span>
+                <span>New Report</span>
+            </a>
+        </div>
+    </div>
+
+    <section class="myreports-summary-grid">
+        <div class="myreports-summary-card">
+            <span class="myreports-summary-label">Total Submitted</span>
+            <div class="myreports-summary-value">@totalReports</div>
+            <p class="myreports-summary-note">All report records in your current list.</p>
+        </div>
+        <div class="myreports-summary-card">
+            <span class="myreports-summary-label">Pending Approval</span>
+            <div class="myreports-summary-value text-primary">@pendingReports</div>
+            <p class="myreports-summary-note">Waiting for administrative review.</p>
+        </div>
+        <div class="myreports-summary-card">
+            <span class="myreports-summary-label">Approved</span>
+            <div class="myreports-summary-value text-success">@approvedReports</div>
+            <p class="myreports-summary-note">Successfully reviewed and accepted.</p>
+        </div>
+        <div class="myreports-summary-card">
+            <span class="myreports-summary-label">Rejected</span>
+            <div class="myreports-summary-value text-danger">@rejectedReports</div>
+            <p class="myreports-summary-note">Returned or rejected submissions.</p>
+        </div>
+    </section>
+
+    <section class="myreports-filter-card">
+        <form method="get" asp-action="GetMyReports" class="myreports-filter-form">
+            <div class="myreports-filter-search">
+                <label for="search" class="myreports-filter-label">Search</label>
+                <input id="search" name="search" value="@currentSearch" type="text" placeholder="Search titles, content, or department..." />
+            </div>
+            <div class="myreports-filter-select">
+                <label for="status" class="myreports-filter-label">Status</label>
+                <select id="status" name="status">
+                    <option value="" selected="@(string.IsNullOrWhiteSpace(currentStatus))">All Reports</option>
+                    <option value="Approved" selected="@(currentStatus == "Approved")">Approved</option>
+                    <option value="Pending" selected="@(currentStatus == "Pending")">Pending</option>
+                    <option value="Rejected" selected="@(currentStatus == "Rejected")">Rejected</option>
+                </select>
+            </div>
+            <div class="myreports-filter-actions">
+                <a asp-action="GetMyReports" class="myreports-clear-link">Clear Filters</a>
+                <button type="submit" class="myreports-apply-button">Apply</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="myreports-table-card">
+        @if (!string.IsNullOrEmpty(ViewBag.SuccessMessage as string))
+        {
+            <div class="alert alert-success m-4 mb-0">@ViewBag.SuccessMessage</div>
+        }
+
+        @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage as string))
+        {
+            <div class="alert alert-danger m-4 mb-0">@ViewBag.ErrorMessage</div>
+        }
+
+        @if (reports.Any())
+        {
+            <div class="table-responsive">
+                <table class="myreports-table">
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Title</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var report in reports.OrderByDescending(r => r.DateCreated))
+                        {
+                            var statusClass = report.Status switch
+                            {
+                                ReportStatus.Approved => "myreports-badge-approved",
+                                ReportStatus.Rejected => "myreports-badge-rejected",
+                                _ => "myreports-badge-pending"
+                            };
+                            <tr>
+                                <td class="myreports-id">#REP-@report.Id.ToString().Substring(0, 6).ToUpperInvariant()</td>
+                                <td>
+                                    <div class="myreports-title-wrap">
+                                        <span class="myreports-title-text">@report.Tittle</span>
+                                        @if (!string.IsNullOrWhiteSpace(report.DepartmentName))
+                                        {
+                                            <span class="myreports-title-meta">@report.DepartmentName</span>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="myreports-date">@report.DateCreated.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <span class="myreports-badge @statusClass">@report.Status</span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="myreports-actions">
+                                        <a asp-action="Details" asp-route-id="@report.Id" class="myreports-link-button">
+                                            <span>View Details</span>
+                                            <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+                                        </a>
+                                        <a asp-action="DownloadPdf" asp-route-id="@report.Id" class="myreports-icon-button" title="Download PDF">
+                                            <span class="material-symbols-outlined">download</span>
+                                        </a>
+                                        @if (report.Status == ReportStatus.Pending)
+                                        {
+                                            <a asp-action="DeleteReport" asp-route-id="@report.Id" class="myreports-icon-button myreports-icon-danger" title="Delete report">
+                                                <span class="material-symbols-outlined">delete</span>
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="myreports-table-footer">
+                <span>Showing <strong>@reports.Count</strong> result(s)</span>
+            </div>
+        }
+        else
+        {
+            <div class="myreports-empty-state">
+                <span class="material-symbols-outlined">folder_open</span>
+                <h3>No reports found</h3>
+                <p>You do not have any reports matching the current filters.</p>
+                <a asp-action="CreateReport" class="myreports-primary-button mt-3">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Create Your First Report</span>
+                </a>
+            </div>
+        }
+    </section>
+
+    <section class="myreports-help-grid">
+        <div class="myreports-help-card myreports-help-primary">
+            <div class="myreports-help-copy">
+                <h3>Need help with a report?</h3>
+                <p>Our support flow is available to help with submission issues, formatting concerns, and review clarification.</p>
+                <a asp-action="CreateReport" class="myreports-help-button">Create Another Report</a>
+            </div>
+            <div class="myreports-help-icon">
+                <span class="material-symbols-outlined">support_agent</span>
+            </div>
+        </div>
+    </section>
+</section>
