@@ -36,18 +36,14 @@ var databaseConnectionString = NormalizePostgresConnectionString(
 builder.Services.AddDbContext<MitcrmsContext>(options =>
     options.UseNpgsql(databaseConnectionString));
 
-// MVC + Razor Pages
 builder.Services.AddControllersWithViews();
 
 // Scrutor: automatic registration by convention
 builder.Services.Scan(scan => scan
-    // scan assemblies that start with your project's root name
     .FromApplicationDependencies(a => a.FullName != null && a.FullName.StartsWith("MITCRMS"))
-    // register all *Service classes as their implemented interfaces
     .AddClasses(classes => classes.Where(t => t.Name.EndsWith("Service") || t.Name.EndsWith("Services")))
         .AsImplementedInterfaces()
         .WithScopedLifetime()
-    // register all *Repository classes as their implemented interfaces
     .AddClasses(classes => classes.Where(t => t.Name.EndsWith("Repository") || t.Name.EndsWith("Repositories")))
         .AsImplementedInterfaces()
          .WithScopedLifetime()
@@ -56,7 +52,6 @@ builder.Services.Scan(scan => scan
 
 builder.Services.AddHostedService<WeeklyReportReminderBackgroundWorker>();
 builder.Services.AddScoped<IMailService, MailService>();
-// explicit Identity stores and identity configuration (keep explicit � avoids accidental overrides)
 builder.Services.AddScoped<IUserStore<User>, UserStore>();
 builder.Services.AddScoped<IRoleStore<Role>, RoleStore>();
 builder.Services.AddIdentity<User, Role>()
