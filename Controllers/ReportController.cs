@@ -194,19 +194,16 @@ namespace MITCRMS.Controllers
         {
             var departmentIdClaim = User.FindFirst("DepartmentId")?.Value;
 
-            Console.WriteLine("DepartmentId Claim: " + departmentIdClaim);
-
-            if (!Guid.TryParse(departmentIdClaim, out var deptartmentId))
+            if (!Guid.TryParse(departmentIdClaim, out var departmentId))
             {
                 return BadRequest("Invalid department ID");
             }
 
-            Console.WriteLine("DepartmentId: " + departmentIdClaim);
-            var resp = await _reportServices.GetAllReportsByDepartmentIdAsync(deptartmentId, CancellationToken.None);
-            if (!resp.Status || resp.Data == null)
-                return NotFound(resp.Message);
+            var resp = await _reportServices.GetAllReportsByDepartmentIdAsync(departmentId, CancellationToken.None);
 
-            var reports = resp.Data;
+            var reports = (resp.Status && resp.Data != null)
+                ? resp.Data
+                : new List<ReportDto>();
 
             if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<ReportStatus>(status, true, out var parsedStatus))
             {

@@ -24,12 +24,8 @@ namespace MITCRMS.Controllers
         private readonly IUserServices _userService = userServices ?? throw new ArgumentNullException(nameof(userServices));
         private readonly IReportServices _reportServices = reportServices ?? throw new ArgumentNullException(nameof(reportServices));
         private readonly IDepartmentServices _departmentServices = departmentServices ?? throw new ArgumentNullException(nameof(departmentServices));
-        [HttpGet]
-        public IActionResult Login()
-        {
-            ViewBag.SuccessMessage = TempData["Success"];
-            return View();
-        }
+       
+
         [HttpGet]
         [Authorize(Roles="Hod,Tutor,Bursar,Admin")]
         public  async Task<IActionResult> StaffDashboard()
@@ -59,6 +55,13 @@ namespace MITCRMS.Controllers
             var reports = await _reportServices.GetAllReportsAsync();
 
             return View(reports ?? new List<ReportDto>());
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            ViewBag.SuccessMessage = TempData["Success"];
+            return View();
         }
 
         [HttpPost]
