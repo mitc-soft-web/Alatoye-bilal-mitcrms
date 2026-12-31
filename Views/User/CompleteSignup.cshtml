@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = "Complete Signup";
     Layout = null;
+    var buildingImagePath = Url.Content("~/mitc-building.jpg");
+    var logoImagePath = Url.Content("~/Mitc_Logo-removebg-preview.png");
 }
 
 <!DOCTYPE html>
@@ -11,57 +13,516 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Complete Signup | MITCRMS</title>
+    <link rel="icon" type="image/png" href="@logoImagePath" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        :root {
+            --portal-primary: #204098;
+            --portal-primary-dark: #00164e;
+            --portal-surface: #ffffff;
+            --portal-text: #1a1b22;
+            --portal-text-muted: #556070;
+            --portal-text-soft: #747683;
+            --portal-danger-bg: #ffded7;
+            --portal-danger-text: #a32d1a;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--portal-text);
+            background: #eef3fb;
+            overflow-x: hidden;
+        }
+
+        .portal-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .campus-showcase {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 44px;
+            color: #ffffff;
+            background: linear-gradient(160deg, rgba(0, 22, 78, 0.85) 0%, rgba(32, 64, 152, 0.72) 55%, rgba(0, 22, 78, 0.92) 100%), url('@buildingImagePath') center / cover no-repeat;
+            overflow: hidden;
+        }
+
+        .campus-topbar,
+        .campus-content,
+        .campus-meta {
+            position: relative;
+            z-index: 2;
+        }
+
+        .campus-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .campus-content {
+            max-width: 540px;
+            margin: auto 0;
+            padding: 28px 0;
+        }
+
+            .campus-content h2 {
+                margin: 0 0 14px;
+                font-size: clamp(2rem, 3.1vw, 2.75rem);
+                font-weight: 800;
+                line-height: 1.12;
+                letter-spacing: -0.025em;
+            }
+
+            .campus-content p {
+                margin: 0 0 22px;
+                color: rgba(255, 255, 255, 0.88);
+                font-size: 1rem;
+                line-height: 1.65;
+            }
+
+        .setup-animation-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            background: rgba(0, 22, 78, 0.58);
+            border: 1px solid rgba(220, 225, 255, 0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        .setup-ring {
+            width: 44px;
+            height: 44px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            .setup-ring::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 50%;
+                border: 2px solid rgba(220, 225, 255, 0.35);
+                border-top-color: #ffffff;
+                animation: spin 2.2s linear infinite;
+            }
+
+            .setup-ring .material-symbols-outlined {
+                font-size: 22px;
+                color: #9ef0c2;
+                animation: pulseCheck 2.2s ease-in-out infinite;
+            }
+
+        .campus-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+            .campus-meta span {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+        .auth-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 28px;
+            background: radial-gradient(circle at top right, rgba(220, 225, 255, 0.75), transparent 36%), linear-gradient(180deg, #f8fbff 0%, #eef3fb 100%);
+        }
+
+        .signup-shell {
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .branding-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .branding-logo {
+            height: 46px;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .branding-copy h1 {
+            margin: 0;
+            color: var(--portal-primary);
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .branding-copy p {
+            margin: 3px 0 0;
+            color: var(--portal-text-muted);
+            font-size: 0.84rem;
+        }
+
+        .signup-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(196, 197, 212, 0.75);
+            border-radius: 24px;
+            box-shadow: 0 24px 52px rgba(24, 33, 74, 0.1);
+            overflow: hidden;
+        }
+
+        .signup-card-header {
+            padding: 24px 26px 14px;
+            border-bottom: 1px solid rgba(196, 197, 212, 0.35);
+        }
+
+            .signup-card-header h2 {
+                margin: 0 0 4px;
+                font-size: 1.3rem;
+                font-weight: 800;
+                color: var(--portal-text);
+            }
+
+            .signup-card-header p {
+                margin: 0;
+                color: var(--portal-text-soft);
+                font-size: 0.88rem;
+            }
+
+        .signup-card-body {
+            padding: 22px 26px 26px;
+        }
+
+        .alert-danger {
+            border: 0;
+            border-radius: 14px;
+            background: var(--portal-danger-bg);
+            color: var(--portal-danger-text);
+            padding: 12px 14px;
+            font-size: 0.9rem;
+        }
+
+        .form-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--portal-text-muted);
+            margin-bottom: 7px;
+        }
+
+        .input-shell {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--portal-text-soft);
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        .form-control {
+            min-height: 50px;
+            border-radius: 14px;
+            border: 1px solid rgba(196, 197, 212, 0.9);
+            background: rgba(244, 242, 252, 0.65);
+            font-size: 0.95rem;
+        }
+
+            .form-control.has-icon {
+                padding-left: 46px;
+                padding-right: 46px;
+            }
+
+            .form-control:focus {
+                border-color: var(--portal-primary);
+                background: #ffffff;
+                box-shadow: 0 0 0 4px rgba(32, 64, 152, 0.1);
+            }
+
+        .password-toggle {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--portal-text-soft);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .password-toggle:hover {
+                color: var(--portal-primary);
+                background: rgba(220, 225, 255, 0.75);
+            }
+
+        .btn-submit {
+            width: 100%;
+            min-height: 52px;
+            border: 0;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--portal-primary) 0%, var(--portal-primary-dark) 100%);
+            color: #ffffff;
+            font-size: 0.98rem;
+            font-weight: 700;
+            box-shadow: 0 14px 24px rgba(32, 64, 152, 0.24);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+        }
+
+            .btn-submit:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 18px 28px rgba(32, 64, 152, 0.3);
+            }
+
+            .btn-submit:disabled {
+                opacity: 0.72;
+                transform: none;
+            }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+        }
+
+        .portal-footer {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--portal-text-soft);
+            font-size: 0.78rem;
+        }
+
+        @@keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @@keyframes pulseCheck {
+            0%, 100% {
+                transform: scale(0.95);
+                opacity: 0.85;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        @@media (max-width: 991.98px) {
+            .portal-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .campus-showcase {
+                min-height: 240px;
+                padding: 24px 20px;
+            }
+
+            .campus-content {
+                padding: 14px 0 8px;
+            }
+
+            .auth-panel {
+                padding: 24px 16px 32px;
+            }
+        }
+
+        @@media (max-width: 575.98px) {
+            .signup-card-header,
+            .signup-card-body {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+        }
+    </style>
 </head>
-<body class="bg-light">
-
-<div class="row">
-    <div class="col-md-6 col-lg-5 mx-auto">
-        <div class="card border-0 shadow-sm mt-5">
-            <div class="card-header bg-white border-bottom py-3">
-                <h5 class="mb-1 fw-bold text-dark">Complete Staff Signup</h5>
-                <p class="text-muted mb-0 small">Set your password to activate your account.</p>
+<body>
+    <div class="portal-layout">
+        <section class="campus-showcase" aria-label="MITC Campus Setup">
+            <div class="campus-topbar">
+                <span class="campus-badge">
+                    <span class="material-symbols-outlined" style="font-size:16px;">verified_user</span>
+                    Account Activation
+                </span>
             </div>
-            <div class="card-body p-4">
-                @if (ViewBag.Failed != null)
-                {
-                    <div class="alert alert-danger">@ViewBag.Failed</div>
-                }
 
-                <form asp-action="CompleteSignup" method="post">
-                    <input asp-for="Token" type="hidden" />
-                    <input asp-for="Email" type="hidden" />
-                    <input asp-for="FullName" type="hidden" />
+            <div class="campus-content">
+                <h2>Activate Your Staff Portal Account</h2>
+                <p>
+                    Complete your credentials to join the Masroor International Technical College
+                    reporting workspace.
+                </p>
 
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Staff</label>
-                        <input class="form-control" value="@Model.FullName (@Model.Email)" disabled />
+                <div class="setup-animation-card">
+                    <div class="setup-ring" aria-hidden="true">
+                        <span class="material-symbols-outlined">check_circle</span>
                     </div>
-
-                    <div class="mb-3">
-                        <label asp-for="Password" class="form-label fw-semibold">Password</label>
-                        <input asp-for="Password" type="password" class="form-control" />
-                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    <div>
+                        <div class="fw-bold small">Final Setup Step</div>
+                        <div class="small text-white-50">Invitation verified &bull; Set password to finish</div>
                     </div>
-
-                    <div class="mb-4">
-                        <label asp-for="ConfirmPassword" class="form-label fw-semibold">Confirm Password</label>
-                        <input asp-for="ConfirmPassword" type="password" class="form-control" />
-                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100">Complete Signup</button>
-                </form>
+                </div>
             </div>
-        </div>
+
+            <div class="campus-meta">
+                <span>
+                    <span class="material-symbols-outlined" style="font-size:16px;">location_on</span>
+                    Klm 2/3 Ilaro-Owode Road, Ilaro, Ogun State
+                </span>
+            </div>
+        </section>
+
+        <main class="auth-panel">
+            <div class="signup-shell">
+                <div class="branding-row">
+                    <img src="@logoImagePath" alt="Masroor ITC Logo" class="branding-logo" />
+                    <div class="branding-copy">
+                        <h1>Masroor International Technical College</h1>
+                        <p>Report Management System (MITCRMS)</p>
+                    </div>
+                </div>
+
+                <div class="signup-card">
+                    <div class="signup-card-header">
+                        <h2>Complete Staff Signup</h2>
+                        <p>Set your password to activate your account.</p>
+                    </div>
+
+                    <div class="signup-card-body">
+                        @if (ViewBag.Failed != null)
+                        {
+                            <div class="alert alert-danger" role="alert">@ViewBag.Failed</div>
+                        }
+
+                        <form asp-action="CompleteSignup" method="post" id="completeSignupForm">
+                            <input asp-for="Token" type="hidden" />
+                            <input asp-for="Email" type="hidden" />
+                            <input asp-for="FullName" type="hidden" />
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Staff</label>
+                                <input class="form-control" value="@Model.FullName (@Model.Email)" disabled />
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Password" class="form-label">Password</label>
+                                <div class="input-shell">
+                                    <span class="material-symbols-outlined input-icon">lock</span>
+                                    <input asp-for="Password" type="password" class="form-control has-icon" id="signupPassword" autocomplete="new-password" />
+                                    <button type="button" class="password-toggle" data-target="signupPassword" aria-label="Toggle password visibility">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </button>
+                                </div>
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                                <div class="input-shell">
+                                    <span class="material-symbols-outlined input-icon">lock_reset</span>
+                                    <input asp-for="ConfirmPassword" type="password" class="form-control has-icon" id="confirmPassword" autocomplete="new-password" />
+                                    <button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Toggle confirm password visibility">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </button>
+                                </div>
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+
+                            <button type="submit" class="btn-submit" id="completeSignupBtn">
+                                <span id="completeSignupText">Complete Signup</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="portal-footer">
+                    &copy; @DateTime.Now.Year Masroor International Technical College. All rights reserved.
+                </div>
+            </div>
+        </main>
     </div>
-</div>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        document.querySelectorAll('.password-toggle').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const input = document.getElementById(btn.getAttribute('data-target'));
+                if (!input) return;
+                const nextType = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', nextType);
+                btn.innerHTML = nextType === 'password'
+                    ? '<span class="material-symbols-outlined">visibility</span>'
+                    : '<span class="material-symbols-outlined">visibility_off</span>';
+            });
+        });
+
+        const form = document.getElementById('completeSignupForm');
+        const btn = document.getElementById('completeSignupBtn');
+        const text = document.getElementById('completeSignupText');
+        if (form && btn && text) {
+            form.addEventListener('submit', function() {
+                btn.disabled = true;
+                text.innerHTML = '<span class="spinner"></span>Activating account...';
+            });
+        }
+    </script>
 </body>
 </html>
