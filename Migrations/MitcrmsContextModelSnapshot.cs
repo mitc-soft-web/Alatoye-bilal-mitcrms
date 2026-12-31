@@ -47,7 +47,7 @@ namespace MITCRMS.Migrations
                         new
                         {
                             Id = new Guid("c8f2e7bb-9f34-4b97-8b7c-1a5e46c77e42"),
-                            DateCreated = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DateCreated = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Utc),
                             DepartmentCode = "D.O.S-001",
                             DepartmentName = "Director of Studies"
                         });
@@ -125,7 +125,7 @@ namespace MITCRMS.Migrations
                         new
                         {
                             Id = new Guid("d2719e67-52f4-4f9c-bdb2-123456789abc"),
-                            DateCreated = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DateCreated = new DateTime(2026, 12, 31, 0, 0, 0, 0, DateTimeKind.Utc),
                             RoleName = "SuperAdmin"
                         },
                         new
@@ -265,11 +265,11 @@ namespace MITCRMS.Migrations
                             Address = "Ogun State",
                             DateCreated = new DateTime(2025, 11, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             DepartmentId = new Guid("c8f2e7bb-9f34-4b97-8b7c-1a5e46c77e42"),
-                            Email = "Admin001@gmail.com",
+                            Email = "dos@mitc.edu.ng",
                             EmailConfirmed = true,
-                            FirstName = "SuperAdmin",
-                            LastName = "Mitcrms",
-                            PasswordHash = "AQAAAAIAAYagAAAAEJjieFsJGM2Xgr+WpuS3juOABbBCvbqSvpym4WzP/SDMuvGz6qH+EFgm19l8SUHUGA==",
+                            FirstName = "Adams",
+                            LastName = "Gbadesere",
+                            PasswordHash = "AQAAAAEAACcQAAAAELkE7XNeeeOe8OrxexyowBK5fYxK65FbOOBVCQmMoZm8N/P7/zIGIP9/ETEvwmr2Sw==",
                             PhoneNumber = "+23470456780"
                         });
                 });

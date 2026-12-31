@@ -70,7 +70,7 @@ namespace MITCRMS.Persistence.Context
                         Id = SuperadminRoleId,
                         RoleName = "SuperAdmin",
                 
-                        DateCreated = DateTime.SpecifyKind(new DateTime(2026, 1, 10), DateTimeKind.Utc)
+                        DateCreated = DateTime.SpecifyKind(new DateTime(2026, 12, 31), DateTimeKind.Utc)
                 };
 
                 var superAdminDept = new Department
@@ -78,22 +78,22 @@ namespace MITCRMS.Persistence.Context
                     Id = SuperadminDeptId,
                     DepartmentName = "Director of Studies",
                     DepartmentCode = "D.O.S-001",
-                    DateCreated = DateTime.SpecifyKind(new DateTime(2026, 1, 10), DateTimeKind.Utc)
+                    DateCreated = DateTime.SpecifyKind(new DateTime(2026, 12, 31), DateTimeKind.Utc)
                 };
 
             
 
-            var hasher = new PasswordHasher<object>();
-                var passwordHash = hasher.HashPassword(null, "Admin@001");
+                //var hasher = new PasswordHasher<object>();
+                //    var passwordHash = hasher.HashPassword(null, "DOS@mitc2026");
 
                 var SuperadminProfile = new User
                 {
                     Id =SuperadminUserId,
-                    Email = "Admin001@gmail.com",
+                    Email = "dos@mitc.edu.ng",
                     DepartmentId = superAdminDept.Id,
-                    PasswordHash = "AQAAAAIAAYagAAAAEJjieFsJGM2Xgr+WpuS3juOABbBCvbqSvpym4WzP/SDMuvGz6qH+EFgm19l8SUHUGA==",
-                    FirstName = "SuperAdmin",
-                    LastName = "Mitcrms",
+                    PasswordHash = "AQAAAAEAACcQAAAAELkE7XNeeeOe8OrxexyowBK5fYxK65FbOOBVCQmMoZm8N/P7/zIGIP9/ETEvwmr2Sw==",
+                    FirstName = "Adams",
+                    LastName = "Gbadesere",
                     Address = "Ogun State",
                     PhoneNumber = "+23470456780",
                     EmailConfirmed = true,
@@ -156,7 +156,7 @@ namespace MITCRMS.Persistence.Context
             DbSet<UserRole> UserRoles => Set<UserRole>();
             DbSet<Department> Departments => Set<Department>();
             DbSet<Report> Reports => Set<Report>();
-        DbSet<Role> Roles => Set<Role>();
-        DbSet<StaffInvitation> StaffInvitations => Set<StaffInvitation>();
+            DbSet<Role> Roles => Set<Role>();
+            DbSet<StaffInvitation> StaffInvitations => Set<StaffInvitation>();
         }
 }
