@@ -2,6 +2,8 @@
 
 @{
     Layout = null;
+    var buildingImagePath = Url.Content("~/mitc-campus.jpg");
+    var logoImagePath = Url.Content("~/Mitc_Logo-removebg-preview.png");
 }
 
 <!DOCTYPE html>
@@ -10,7 +12,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login | Masroor International Technical College</title>
-    <link rel="icon" type="image/png" href="~/Mitc_Logo-removebg-preview.png" />
+    <link rel="icon" type="image/png" href="@logoImagePath" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -33,108 +35,207 @@
             --login-danger-text: #a32d1a;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
             margin: 0;
             min-height: 100vh;
             font-family: 'Inter', sans-serif;
             color: var(--login-text);
-            background:
-                radial-gradient(circle at top left, rgba(220, 225, 255, 0.82), transparent 22%),
-                radial-gradient(circle at bottom right, rgba(188, 199, 222, 0.35), transparent 20%),
-                linear-gradient(180deg, #f8fbff 0%, #eef3fb 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 28px 20px;
-            position: relative;
+            background: #eef3fb;
             overflow-x: hidden;
         }
 
-        .login-shell {
+        .portal-login-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            min-height: 100vh;
             width: 100%;
-            max-width: 460px;
+        }
+
+        /* Left / Admission-Style Campus Showcase */
+        .campus-showcase {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 44px;
+            color: #ffffff;
+            background: linear-gradient(160deg, rgba(0, 22, 78, 0.84) 0%, rgba(32, 64, 152, 0.72) 55%, rgba(0, 22, 78, 0.9) 100%), url('@buildingImagePath') center / cover no-repeat;
+            overflow: hidden;
+        }
+
+            .campus-showcase::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at top right, rgba(220, 225, 255, 0.18), transparent 45%);
+                pointer-events: none;
+            }
+
+        .campus-topbar,
+        .campus-content,
+        .campus-meta {
             position: relative;
             z-index: 2;
         }
 
-        .login-branding {
-            display: flex;
-            flex-direction: column;
+        .campus-badge {
+            display: inline-flex;
             align-items: center;
-            text-align: center;
-            gap: 10px;
-            margin-bottom: 28px;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
 
-        .login-branding-mark {
-            width: 88px;
-            height: 88px;
-            border-radius: 24px;
+        .campus-content {
+            max-width: 540px;
+            margin: auto 0;
+            padding: 28px 0;
+        }
+
+            .campus-content h2 {
+                margin: 0 0 14px;
+                font-size: clamp(2rem, 3.2vw, 2.85rem);
+                font-weight: 800;
+                line-height: 1.12;
+                letter-spacing: -0.025em;
+            }
+
+            .campus-content p {
+                margin: 0 0 24px;
+                color: rgba(255, 255, 255, 0.88);
+                font-size: 1rem;
+                line-height: 1.65;
+            }
+
+        .campus-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .campus-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 12px;
+            background: rgba(0, 22, 78, 0.55);
+            border: 1px solid rgba(220, 225, 255, 0.24);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #eef2ff;
+        }
+
+        .campus-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+            .campus-meta span {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+        /* Right / Auth Panel */
+        .auth-panel {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, rgba(37, 68, 156, 0.14), rgba(220, 225, 255, 0.95));
-            box-shadow: inset 0 0 0 1px rgba(196, 197, 212, 0.65);
-            overflow: hidden;
-            padding: 12px;
+            padding: 36px 28px;
+            background: radial-gradient(circle at top right, rgba(220, 225, 255, 0.75), transparent 36%), linear-gradient(180deg, #f8fbff 0%, #eef3fb 100%);
         }
 
-        .login-branding-mark img {
+        .login-shell {
             width: 100%;
-            height: 100%;
-            object-fit: contain;
+            max-width: 440px;
         }
+
+        .login-branding {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .login-branding-mark {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(37, 68, 156, 0.12), rgba(220, 225, 255, 0.95));
+            box-shadow: inset 0 0 0 1px rgba(196, 197, 212, 0.7);
+            padding: 8px;
+        }
+
+            .login-branding-mark img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
 
         .login-branding h1 {
             margin: 0;
             color: var(--login-primary);
-            font-size: 2rem;
+            font-size: 1.2rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
+            line-height: 1.2;
         }
 
         .login-branding p {
-            margin: 0;
-            max-width: 320px;
+            margin: 4px 0 0;
             color: var(--login-text-muted);
-            font-size: 0.98rem;
-            line-height: 1.6;
+            font-size: 0.85rem;
         }
 
         .login-card {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(196, 197, 212, 0.72);
-            border-radius: 28px;
-            box-shadow: 0 28px 60px rgba(24, 33, 74, 0.12);
+            border: 1px solid rgba(196, 197, 212, 0.75);
+            border-radius: 24px;
+            box-shadow: 0 24px 52px rgba(24, 33, 74, 0.1);
             overflow: hidden;
         }
 
         .login-card-header {
-            padding: 28px 28px 18px;
+            padding: 26px 26px 14px;
         }
 
-        .login-card-header h2 {
-            margin: 0 0 6px;
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--login-text);
-        }
+            .login-card-header h2 {
+                margin: 0 0 4px;
+                font-size: 1.35rem;
+                font-weight: 800;
+                color: var(--login-text);
+            }
 
-        .login-card-header p {
-            margin: 0;
-            color: var(--login-text-soft);
-            font-size: 0.84rem;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-        }
+            .login-card-header p {
+                margin: 0;
+                color: var(--login-text-soft);
+                font-size: 0.82rem;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                font-weight: 600;
+            }
 
         .login-card-body {
-            padding: 0 28px 28px;
+            padding: 0 26px 26px;
         }
 
         .alert {
@@ -142,9 +243,10 @@
             align-items: center;
             gap: 10px;
             border: 0;
-            border-radius: 16px;
-            padding: 14px 16px;
-            margin-bottom: 18px;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
         }
 
         .alert-danger {
@@ -158,15 +260,15 @@
         }
 
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .form-label {
             display: block;
-            margin-bottom: 8px;
-            padding-left: 4px;
+            margin-bottom: 7px;
+            padding-left: 2px;
             color: var(--login-text-muted);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -183,123 +285,106 @@
             transform: translateY(-50%);
             color: var(--login-text-soft);
             font-size: 20px;
+            pointer-events: none;
         }
 
         .form-control {
             width: 100%;
-            min-height: 54px;
-            padding: 14px 16px 14px 48px;
-            border-radius: 16px;
-            border: 1px solid rgba(196, 197, 212, 0.88);
-            background: rgba(244, 242, 252, 0.62);
+            min-height: 52px;
+            padding: 12px 46px;
+            border-radius: 14px;
+            border: 1px solid rgba(196, 197, 212, 0.9);
+            background: rgba(244, 242, 252, 0.65);
             color: var(--login-text);
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             transition: all 0.18s ease;
         }
 
-        .form-control:focus {
-            border-color: rgba(60, 89, 177, 0.52);
-            background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(60, 89, 177, 0.08);
-        }
+            .form-control:focus {
+                border-color: var(--login-primary);
+                background: #ffffff;
+                box-shadow: 0 0 0 4px rgba(32, 64, 152, 0.1);
+            }
 
         .password-toggle {
             position: absolute;
-            right: 10px;
+            right: 8px;
             top: 50%;
             transform: translateY(-50%);
             width: 38px;
             height: 38px;
             border: 0;
-            border-radius: 12px;
+            border-radius: 10px;
             background: transparent;
             color: var(--login-text-soft);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .password-toggle:hover {
-            color: var(--login-primary);
-            background: rgba(220, 225, 255, 0.72);
-        }
+            .password-toggle:hover {
+                color: var(--login-primary);
+                background: rgba(220, 225, 255, 0.75);
+            }
 
         .text-danger {
             display: block;
             margin-top: 6px;
-            padding-left: 4px;
+            padding-left: 2px;
             font-size: 0.8rem;
         }
 
         .btn-login {
             width: 100%;
-            min-height: 54px;
-            margin-top: 8px;
+            min-height: 52px;
+            margin-top: 6px;
             border: 0;
-            border-radius: 16px;
-            background: linear-gradient(135deg, var(--login-primary) 0%, #3c59b1 100%);
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--login-primary) 0%, var(--login-primary-dark) 100%);
             color: #ffffff;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 700;
-            box-shadow: 0 14px 24px rgba(37, 68, 156, 0.24);
+            box-shadow: 0 14px 24px rgba(32, 64, 152, 0.24);
             transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
         }
 
-        .btn-login:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 18px 28px rgba(37, 68, 156, 0.28);
-        }
+            .btn-login:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 18px 28px rgba(32, 64, 152, 0.3);
+            }
 
-        .btn-login:disabled {
-            opacity: 0.72;
-            transform: none;
-            box-shadow: none;
-        }
+            .btn-login:disabled {
+                opacity: 0.72;
+                transform: none;
+                box-shadow: none;
+            }
 
         .login-divider {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin: 22px 0 18px;
+            gap: 12px;
+            margin: 20px 0 0;
             color: var(--login-text-soft);
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
 
-        .login-divider::before,
-        .login-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: rgba(196, 197, 212, 0.9);
-        }
-
-        .login-support {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 22px;
-        }
-
-        .login-support a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--login-text-muted);
-            font-size: 0.82rem;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .login-support a:hover {
-            color: var(--login-primary);
-        }
+            .login-divider::before,
+            .login-divider::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: rgba(196, 197, 212, 0.9);
+            }
 
         .login-footer {
-            margin-top: 24px;
+            margin-top: 20px;
             text-align: center;
             color: var(--login-text-soft);
             font-size: 0.78rem;
-            line-height: 1.7;
+            line-height: 1.65;
         }
 
         .spinner {
@@ -314,128 +399,172 @@
             vertical-align: middle;
         }
 
-        .login-wave {
-            position: fixed;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            pointer-events: none;
-            opacity: 0.22;
-            z-index: 1;
-        }
-
         @@keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
-        @@media (max-width: 576px) {
-            .login-card-header,
-            .login-card-body {
-                padding-left: 20px;
-                padding-right: 20px;
+        @@media (max-width: 991.98px) {
+            .portal-login-layout {
+                grid-template-columns: 1fr;
             }
 
-            .login-support {
-                flex-direction: column;
+            .campus-showcase {
+                min-height: 250px;
+                padding: 24px 20px;
+            }
+
+            .campus-content {
+                padding: 16px 0 8px;
+            }
+
+                .campus-content p {
+                    margin-bottom: 14px;
+                    font-size: 0.92rem;
+                }
+
+            .auth-panel {
+                padding: 24px 16px 32px;
+            }
+        }
+
+        @@media (max-width: 575.98px) {
+            .login-card-header,
+            .login-card-body {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .login-branding {
                 gap: 12px;
+            }
+
+            .login-branding-mark {
+                width: 54px;
+                height: 54px;
+                border-radius: 14px;
             }
         }
     </style>
 </head>
 <body>
-    <main class="login-shell">
-        <div class="login-branding">
-            <div class="login-branding-mark">
-                <img src="~/Mitc_Logo-removebg-preview.png" alt="Masroor ITC Logo" />
-            </div>
-            <h1>Masroor International Technical College</h1>
-            <p>Academic Reporting System for staff reporting, departmental review, and administrative oversight.</p>
-        </div>
-
-        <div class="login-card">
-            <div class="login-card-header">
-                <h2>Sign In</h2>
-                @* <p>Secure Staff Access Portal</p> *@
+    <div class="portal-login-layout">
+        <section class="campus-showcase" aria-label="MITC Campus Overview">
+            <div class="campus-topbar">
+                <span class="campus-badge">
+                    <span class="material-symbols-outlined" style="font-size:16px;">apartment</span>
+                    IAAAE &bull; MITC Campus
+                </span>
             </div>
 
-            <div class="login-card-body">
-                @if (ViewBag.ErrorMessage != null)
-                {
-                    <div class="alert alert-danger" role="alert">
-                        <span class="material-symbols-outlined">error</span>
-                        <span>@ViewBag.ErrorMessage</span>
-                    </div>
-                }
+            <div class="campus-content">
+                <h2>Academic Reporting &amp; Management Portal</h2>
+                <p>
+                    Structured staff reporting, departmental review, and administrative oversight for
+                    Masroor International Technical College, Ilaro.
+                </p>
+                <div class="campus-highlights">
+                    <span class="campus-pill">
+                        <span class="material-symbols-outlined" style="font-size:16px;">verified</span>
+                        NBTE Recognised NSQ Centre
+                    </span>
+                    <span class="campus-pill">
+                        <span class="material-symbols-outlined" style="font-size:16px;">assignment</span>
+                        Staff &amp; HOD Reporting
+                    </span>
+                </div>
+            </div>
 
-                @if (ViewBag.SuccessMessage != null)
-                {
-                    <div class="alert alert-success" role="alert">
-                        <span class="material-symbols-outlined">check_circle</span>
-                        <span>@ViewBag.SuccessMessage</span>
-                    </div>
-                }
+            <div class="campus-meta">
+                <span>
+                    <span class="material-symbols-outlined" style="font-size:16px;">location_on</span>
+                    Klm 2/3 Ilaro-Owode Road, Ilaro, Ogun State
+                </span>
+            </div>
+        </section>
 
-                <form asp-action="Login" method="post" id="loginForm">
-                    <div class="form-group">
-                        <label asp-for="Email" class="form-label">Email Address</label>
-                        <div class="input-shell">
-                            <span class="material-symbols-outlined input-icon">mail</span>
-                            <input asp-for="Email"
-                                   class="form-control"
-                                   type="email"
-                                   placeholder="name@college.edu"
-                                   autocomplete="username" />
-                        </div>
-                        <span asp-validation-for="Email" class="text-danger"></span>
+        <main class="auth-panel">
+            <div class="login-shell">
+                <div class="login-branding">
+                    <div class="login-branding-mark">
+                        <img src="@logoImagePath" alt="Masroor ITC Logo" />
+                    </div>
+                    <div>
+                        <h1>Masroor International Technical College</h1>
+                        <p>Report Management System (MITCRMS)</p>
+                    </div>
+                </div>
+
+                <div class="login-card">
+                    <div class="login-card-header">
+                        <h2>Sign In</h2>
+                        <p>Authorized Staff Access</p>
                     </div>
 
-                    <div class="form-group">
-                        <label asp-for="Password" class="form-label">Password</label>
-                        <div class="input-shell">
-                            <span class="material-symbols-outlined input-icon">lock</span>
-                            <input asp-for="Password"
-                                   class="form-control"
-                                   type="password"
-                                   id="passwordInput"
-                                   placeholder="Enter your password"
-                                   autocomplete="current-password" />
-                            <button type="button" class="password-toggle" id="togglePassword" aria-label="Toggle password visibility">
-                                <span class="material-symbols-outlined">visibility</span>
+                    <div class="login-card-body">
+                        @if (ViewBag.ErrorMessage != null)
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                <span class="material-symbols-outlined">error</span>
+                                <span>@ViewBag.ErrorMessage</span>
+                            </div>
+                        }
+
+                        @if (ViewBag.SuccessMessage != null)
+                        {
+                            <div class="alert alert-success" role="alert">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                <span>@ViewBag.SuccessMessage</span>
+                            </div>
+                        }
+
+                        <form asp-action="Login" method="post" id="loginForm">
+                            <div class="form-group">
+                                <label asp-for="Email" class="form-label">Email Address</label>
+                                <div class="input-shell">
+                                    <span class="material-symbols-outlined input-icon">mail</span>
+                                    <input asp-for="Email"
+                                           class="form-control"
+                                           type="email"
+                                           placeholder="name@college.edu"
+                                           autocomplete="username" />
+                                </div>
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Password" class="form-label">Password</label>
+                                <div class="input-shell">
+                                    <span class="material-symbols-outlined input-icon">lock</span>
+                                    <input asp-for="Password"
+                                           class="form-control"
+                                           type="password"
+                                           id="passwordInput"
+                                           placeholder="Enter your password"
+                                           autocomplete="current-password" />
+                                    <button type="button" class="password-toggle" id="togglePassword" aria-label="Toggle password visibility">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </button>
+                                </div>
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <button type="submit" class="btn-login" id="loginButton">
+                                <span id="buttonText">Sign In</span>
                             </button>
-                        </div>
-                        <span asp-validation-for="Password" class="text-danger"></span>
+                        </form>
+
+                        <div class="login-divider">Secure Access</div>
                     </div>
+                </div>
 
-                    <button type="submit" class="btn-login" id="loginButton">
-                        <span id="buttonText">Sign In</span>
-                    </button>
-                </form>
-
-                <div class="login-divider">Secure Access</div>
-
-               @*  <div class="login-support">
-                    <a href="#">
-                        <span class="material-symbols-outlined" style="font-size:16px;">contact_support</span>
-                        <span>Support</span>
-                    </a>
-                    <a href="#">
-                        <span class="material-symbols-outlined" style="font-size:16px;">verified_user</span>
-                        <span>Policy</span>
-                    </a>
-                </div> *@
+                <div class="login-footer">
+                    <p>&copy; @DateTime.Now.Year Masroor International Technical College. All rights reserved.</p>
+                    <p>Authorized personnel only. System monitoring is active.</p>
+                </div>
             </div>
-        </div>
-
-        <div class="login-footer">
-            <p>&copy; @DateTime.Now.Year Masroor International Technical College. All rights reserved.</p>
-            <p>Authorized personnel only. System monitoring is active.</p>
-        </div>
-    </main>
-
-    <div class="login-wave">
-        <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#bcc7de" d="M0 256L48 229.3C96 203 192 149 288 154.7C384 160 480 224 576 218.7C672 213 768 139 864 128C960 117 1056 171 1152 197.3C1248 224 1344 224 1392 224L1440 224V320H1392C1344 320 1248 320 1152 320C1056 320 960 320 864 320C768 320 672 320 576 320C480 320 384 320 288 320C192 320 96 320 48 320H0V256Z"></path>
-        </svg>
+        </main>
     </div>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
@@ -446,7 +575,7 @@
         const togglePassword = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('passwordInput');
 
-        togglePassword.addEventListener('click', function () {
+        togglePassword.addEventListener('click', function() {
             const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
             passwordInput.setAttribute('type', type);
             this.innerHTML = type === 'password'
@@ -458,17 +587,17 @@
         const loginButton = document.getElementById('loginButton');
         const buttonText = document.getElementById('buttonText');
 
-        loginForm.addEventListener('submit', function () {
+        loginForm.addEventListener('submit', function() {
             loginButton.disabled = true;
             buttonText.innerHTML = '<span class="spinner"></span>Signing in...';
         });
 
-        setTimeout(function () {
+        setTimeout(function() {
             const alerts = document.querySelectorAll('.alert');
-            alerts.forEach(function (alert) {
+            alerts.forEach(function(alert) {
                 alert.style.transition = 'opacity 0.5s ease';
                 alert.style.opacity = '0';
-                setTimeout(function () {
+                setTimeout(function() {
                     alert.remove();
                 }, 500);
             });
