@@ -68,7 +68,7 @@ namespace Mitc_report_Update.Implementation.MailingService
                 var mailBody = await _razorEngine.ParseAsync("SendReportStatusMail", model);
 
 
-#pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.
+#pragma warning disable CS8625 
                 return await _mailSender.SendEmailAsync(
                     _emailConfiguration.FromEmail,
                     _emailConfiguration.FromName,
@@ -78,7 +78,7 @@ namespace Mitc_report_Update.Implementation.MailingService
                     mailBody,
                     null
                 );
-#pragma warning restore CS8625 // Cannot convert null literal to non-nullable reference type.
+#pragma warning restore CS8625
             }
             catch (RazorEngineException ex)
             {

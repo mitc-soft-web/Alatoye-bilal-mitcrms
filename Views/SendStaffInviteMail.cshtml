@@ -2,6 +2,15 @@
 @{
     Layout = null;
 }
+
+@{
+    var watZone = TimeZoneInfo.FindSystemTimeZoneById("W. Central Africa Standard Time");
+    var expiresUtc = Model.ExpiresAt.Kind == DateTimeKind.Utc
+        ? Model.ExpiresAt
+        : DateTime.SpecifyKind(Model.ExpiresAt, DateTimeKind.Utc);
+    var expiresWat = TimeZoneInfo.ConvertTimeFromUtc(expiresUtc, watZone);
+}
+
 <!DOCTYPE html>
 <html lang="en">
 <body style="margin:0; background:#f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
@@ -28,7 +37,7 @@
                                 </a>
                             </div>
                             <p style="color:#64748b; line-height:1.6; font-size:14px;">
-                                This signup link can only be used once and expires at @Model.ExpiresAt.ToString("dd MMM yyyy hh:mm tt") UTC.
+                                This signup link can only be used once and expires at @expiresWat.ToString("dd MMM yyyy hh:mm tt") WAT.
                             </p>
                             <p style="font-size:12px; color:#94a3b8; text-align:center; margin-top:40px;">
                                 This is an automated invitation from the <strong>MITCRMS Lifecycle Engine</strong>.
