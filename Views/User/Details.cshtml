@@ -107,22 +107,25 @@
                             </div>
                         </div>
 
-                        <div class="col-12 mt-5">
+                        <div class="col-12 mt-4">
                             <h5 class="fw-bold text-primary mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
                                 <span class="material-symbols-outlined">domain</span>
-                                <span>Department & Roles</span>
+                                <span>Department &amp; Roles</span>
                             </h5>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-12">
                             <div>
-                                <span class="d-block text-muted small text-uppercase fw-semibold mb-1" style="font-size: 0.75rem; letter-spacing: 0.05em;">Department</span>
-                                <div>
+                                <span class="d-block text-muted small text-uppercase fw-semibold mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">Department</span>
+                                <div class="d-flex flex-wrap gap-2">
                                     @if (Model.Departments != null && Model.Departments.Any())
                                     {
-                                        <span class="badge bg-light text-dark border fs-6 px-3 py-2">
-                                            @Model.Departments.First().Text
-                                        </span>
+                                        foreach (var dept in Model.Departments)
+                                        {
+                                            <span class="badge bg-light text-dark border fs-6 px-3 py-2 text-wrap text-start">
+                                                @dept.Text
+                                            </span>
+                                        }
                                     }
                                     else
                                     {
@@ -132,15 +135,17 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-12">
                             <div>
-                                <span class="d-block text-muted small text-uppercase fw-semibold mb-1" style="font-size: 0.75rem; letter-spacing: 0.05em;">System Roles</span>
-                                <div>
+                                <span class="d-block text-muted small text-uppercase fw-semibold mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">System Roles</span>
+                                <div class="d-flex flex-wrap gap-2">
                                     @if (Model.Roles != null && Model.Roles.Any())
                                     {
                                         foreach (var role in Model.Roles)
                                         {
-                                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 fs-6 px-3 py-2 me-1">@role.Name</span>
+                                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 fs-6 px-3 py-2">
+                                                @role.Name
+                                            </span>
                                         }
                                     }
                                     else

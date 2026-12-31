@@ -187,9 +187,10 @@ namespace MITCRMS.Controllers
 
             return View(reports);
         }
+
         [HttpGet]
         [Authorize(Roles = "Hod")]
-        public async Task<IActionResult>GetReportsByDepartmentId(string? status, string? search)
+        public async Task<IActionResult> GetReportsByDepartmentId(string? status, string? search)
         {
             var departmentIdClaim = User.FindFirst("DepartmentId")?.Value;
 
@@ -199,7 +200,7 @@ namespace MITCRMS.Controllers
             {
                 return BadRequest("Invalid department ID");
             }
-            
+
             Console.WriteLine("DepartmentId: " + departmentIdClaim);
             var resp = await _reportServices.GetAllReportsByDepartmentIdAsync(deptartmentId, CancellationToken.None);
             if (!resp.Status || resp.Data == null)
